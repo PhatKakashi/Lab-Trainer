@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab Receiving & Processing Trainer (Cerner‑style)</title>
+  <meta name="description" content="Practice receiving, verifying, rejecting, consolidating, add‑ons, and routing under time pressure. Load your own policy.">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="left">
+    <h1>Lab Receiving & Processing Trainer</h1>
+    <div class="sub">Cerner‑style workflow • Policy importer • Drills • No PHI</div>
+  </div>
+  <div class="right">
+    <div class="stat"><span id="sessionPoints">0</span> pts</div>
+    <div class="stat"><span id="casesDone">0</span> cases</div>
+    <div class="stat">Lvl <span id="level">1</span></div>
+    <button id="helpBtn" class="ghost">Cheatsheet (H)</button>
+    <button id="exportStats" class="ghost">Export stats</button>
+    <button id="resetBtn" class="ghost">Reset</button>
+  </div>
+</header>
+
+<main>
+  <section class="pane queue">
+    <div class="panehead">
+      <h2>Incoming Queue</h2>
+      <div class="controls">
+        <button id="newCases">New Cases (N)</button>
+        <label class="small"><input type="checkbox" id="biasSTAT"> Bias STAT/ASAP</label>
+        <label class="small"><input type="checkbox" id="teachMode" checked> Teach mode</label>
+        <label class="small">Mode:
+          <select id="mode">
+            <option value="scenarios">Scenarios</option>
+            <option value="drill">Drill</option>
+          </select>
+        </label>
+        <label class="small" id="drillWrap" style="display:none">Drill:
+          <select id="drillKind">
+            <option value="consolidation">Consolidation</option>
+            <option value="rejection">Rejection triage</option>
+            <option value="csf">CSF & body fluids</option>
+            <option value="coag">Coag (blue tops)</option>
+            <option value="micro">Micro culture/gram</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div id="queueList" class="list"></div>
+  </section>
+
+  <section class="pane workspace">
+    <div class="panehead">
+      <h2>Workspace</h2>
+      <div class="timer"><span id="timer">00:00</span></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="receive">Receive</button>
+      <button class="tab" data-tab="specimen">Specimen Inquiry</button>
+      <button class="tab" data-tab="orders">Orders / Consolidate</button>
+      <button class="tab" data-tab="learn">Why / Principles</button>
+      <button class="tab" data-tab="notes">Notes</button>
+      <button class="tab" data-tab="policy">Policy</button>
+    </div>
+
+    <div class="tabpage active" id="tab-receive">
+      <div class="two">
+        <div>
+          <h3>Specimen Header</h3>
+          <div id="specHeader" class="card"></div>
+          <div class="actions">
+            <button id="btnVerify" title="Verify identifiers (V)">Verify (V)</button>
+            <button id="btnReceive" title="Mark as received (R)">Receive (R)</button>
+            <button id="btnReject" title="Reject (J)">Reject (J)</button>
+          </div>
+          <div id="feedback"></div>
+        </div>
+        <div>
+          <h3>Quality Flags & Time</h3>
+          <div id="flagsBox" class="card"></div>
+          <h3>Stability & Handling</h3>
+          <div id="stabilityBox" class="card"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpage" id="tab-specimen">
+      <div class="two">
+        <div>
+          <h3>Specimen & Container</h3>
+          <div id="containerInfo" class="card"></div>
+          <h3>Department Routing</h3>
+          <div id="routingInfo" class="card"></div>
+        </div>
+        <div>
+          <h3>Fluids / CSF</h3>
+          <div id="fluidInfo" class="card"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpage" id="tab-orders">
+      <div class="two">
+        <div>
+          <h3>Orders on Accessions</h3>
+          <div id="ordersList" class="card"></div>
+        </div>
+        <div>
+          <h3>Consolidation & Add‑ons</h3>
+          <div id="consolidatePanel" class="card"></div>
+          <div class="actions">
+            <button id="btnConsolidate" title="Move compatible tests to primary (C)">Consolidate (C)</button>
+            <button id="btnAddOn" title="Try add‑on if rules allow (A)">Add‑On (A)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpage" id="tab-learn">
+      <div class="two">
+        <div>
+          <h3>Selected Orders – Principles</h3>
+          <div id="principlesBox" class="card"></div>
+        </div>
+        <div>
+          <h3>Quick Quiz: Why was this ordered?</h3>
+          <div id="quizBox" class="card"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpage" id="tab-notes">
+      <h3>Case Notes</h3>
+      <textarea id="userNotes" placeholder="What would you document or message? (Not saved automatically)"></textarea>
+    </div>
+
+    <div class="tabpage" id="tab-policy">
+      <h3>Policy Importer</h3>
+      <div class="card">
+        <p>Load a local <code>policies.json</code> to apply your lab’s rules without publishing them. File stays in your browser.</p>
+        <div class="actions">
+          <input type="file" id="policyFile" accept="application/json" style="display:none" />
+          <button id="loadPolicyBtn">Load Policy JSON</button>
+          <a id="downloadTemplate" href="#" download="policy_template.json">Download template</a>
+          <button id="clearPolicy">Clear loaded policy</button>
+        </div>
+        <div id="policyStatus" class="small"></div>
+      </div>
+      <h3>Active Policy (merged)</h3>
+      <pre id="policyView" class="card small"></pre>
+    </div>
+  </section>
+
+  <section class="pane score">
+    <h2>Score / QA</h2>
+    <div id="scoreBox" class="card">
+      <div><b>Points:</b> <span id="points">0</span></div>
+      <div><b>Accuracy:</b> <span id="accuracy">100%</span></div>
+      <div><b>Avg. Time:</b> <span id="avgTime">–</span></div>
+      <div><b>Badges:</b> <span id="badges">—</span></div>
+    </div>
+
+    <h2>Skill Analytics</h2>
+    <div id="skillsBox" class="card small"></div>
+
+    <h2>Cheatsheet</h2>
+    <div id="cheatsheet" class="cheatsheet card">
+      <ul>
+        <li><b>Verify before Receive</b>: name, MRN, DOB, type, collection time, site if relevant.</li>
+        <li><b>Prioritize</b>: STAT → ASAP → Routine. Timers affect score.</li>
+        <li><b>Reject</b> for: ID mismatch, wrong container, leaking, insufficient volume, stability exceeded, hemolysis (context), unlabeled, underfilled blue.</li>
+        <li><b>Consolidate</b> compatible orders onto one accession (same type/container/dept). Keep <b>COAG</b>, <b>MICRO</b>, <b>VIRO</b>, <b>BBK</b> separate.</li>
+        <li><b>Add‑ons</b> require: correct tube, within stability window, and test supports add‑on.</li>
+        <li><b>CSF tubes (typical):</b> 1—Chem/Immuno, 2—Heme, 3—Micro (plate), 4—Special/confirm (local policy varies).</li>
+      </ul>
+    </div>
+    <div class="small">Training only. Follow your lab's SOP & Cerner workflows.</div>
+  </section>
+</main>
+
+<footer>
+  <div>© <span id="year"></span> Lab Trainer • All scenarios synthetic • Static site (GitHub Pages ready)</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

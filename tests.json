@@ -1,0 +1,453 @@
+{
+  "meta": {
+    "version": "2.0",
+    "note": "Educational summaries. Follow local SOPs."
+  },
+  "containers": {
+    "PST": {
+      "name": "Plasma (Green, Li Heparin)",
+      "handling": "Centrifuge promptly; invert to mix anticoagulant.",
+      "addon_window_h": 8
+    },
+    "SST": {
+      "name": "Serum (Gold, Gel)",
+      "handling": "Allow to clot then centrifuge; some analytes time\u2011sensitive.",
+      "addon_window_h": 8
+    },
+    "LAV": {
+      "name": "EDTA (Lavender)",
+      "handling": "Invert well; clots invalidate CBC.",
+      "addon_window_h": 24
+    },
+    "BLU": {
+      "name": "Sodium Citrate (Light Blue)",
+      "handling": "Fill to line (9:1). Keep separate for Coag.",
+      "addon_window_h": 4
+    },
+    "URNCUP": {
+      "name": "Urine Cup",
+      "handling": "Refrigerate if delay >2h; mix before aliquot.",
+      "addon_window_h": 0
+    },
+    "CSF": {
+      "name": "CSF Sterile Tube",
+      "handling": "Hand\u2011carry; process immediately; plate tube 3.",
+      "addon_window_h": 0
+    },
+    "BCB": {
+      "name": "Blood Culture Bottles",
+      "handling": "Do not refrigerate; send promptly to Micro.",
+      "addon_window_h": 0
+    },
+    "ESWAB": {
+      "name": "eSwab/Amies",
+      "handling": "Room temp; to Micro.",
+      "addon_window_h": 0
+    },
+    "NPV": {
+      "name": "NP Viral Swab (UTM)",
+      "handling": "Refrigerate if delay; to Molecular/Virology.",
+      "addon_window_h": 0
+    }
+  },
+  "tests": [
+    {
+      "code": "BMP",
+      "dept": "CHEM",
+      "specimen": [
+        "Blood"
+      ],
+      "containers": [
+        "PST",
+        "SST"
+      ],
+      "principle": "Electrolytes & kidney function via automated chemistry analyzers.",
+      "why": {
+        "prompt": "Why would a clinician order a BMP?",
+        "choices": [
+          {
+            "text": "Assess electrolytes & renal function",
+            "correct": true
+          },
+          {
+            "text": "Rule out bacterial meningitis",
+            "correct": false
+          },
+          {
+            "text": "Evaluate dehydration/diuretic therapy",
+            "correct": true
+          },
+          {
+            "text": "Detect coagulation factor deficiencies",
+            "correct": false
+          }
+        ]
+      },
+      "notes": "Hemolysis can affect potassium; serum/plasma acceptable."
+    },
+    {
+      "code": "TROP",
+      "dept": "CHEM",
+      "specimen": [
+        "Blood"
+      ],
+      "containers": [
+        "PST",
+        "SST"
+      ],
+      "principle": "Cardiac troponin immunoassay for myocardial injury.",
+      "why": {
+        "prompt": "Best reason(s) for troponin?",
+        "choices": [
+          {
+            "text": "Suspected ACS/chest pain risk stratification",
+            "correct": true
+          },
+          {
+            "text": "Screen for UTI",
+            "correct": false
+          },
+          {
+            "text": "Rule out DVT",
+            "correct": false
+          },
+          {
+            "text": "Monitor chemotherapy",
+            "correct": false
+          }
+        ]
+      },
+      "notes": "STAT; avoid delays. Add\u2011on often allowed if within window."
+    },
+    {
+      "code": "CBC",
+      "dept": "HEME",
+      "specimen": [
+        "Blood"
+      ],
+      "containers": [
+        "LAV"
+      ],
+      "principle": "Automated counts for RBC, WBC, PLT; may reflex to diff.",
+      "why": {
+        "prompt": "Why order a CBC?",
+        "choices": [
+          {
+            "text": "Assess anemia, infection, thrombocytopenia",
+            "correct": true
+          },
+          {
+            "text": "Detect electrolyte imbalance",
+            "correct": false
+          },
+          {
+            "text": "Baseline for chemo",
+            "correct": true
+          },
+          {
+            "text": "Check viral RNA",
+            "correct": false
+          }
+        ]
+      },
+      "notes": "Clots cause spuriously low counts; invert promptly."
+    },
+    {
+      "code": "PT/INR",
+      "dept": "COAG",
+      "specimen": [
+        "Blood"
+      ],
+      "containers": [
+        "BLU"
+      ],
+      "principle": "Extrinsic pathway; monitors warfarin; bleeding/liver screen.",
+      "why": {
+        "prompt": "Why order PT/INR?",
+        "choices": [
+          {
+            "text": "Monitor warfarin",
+            "correct": true
+          },
+          {
+            "text": "Detect DKA",
+            "correct": false
+          },
+          {
+            "text": "Evaluate liver dysfunction/bleeding risk",
+            "correct": true
+          },
+          {
+            "text": "Confirm bacterial sepsis",
+            "correct": false
+          }
+        ]
+      },
+      "notes": "Blue top must be full; keep separate accession."
+    },
+    {
+      "code": "PTT",
+      "dept": "COAG",
+      "specimen": [
+        "Blood"
+      ],
+      "containers": [
+        "BLU"
+      ],
+      "principle": "Intrinsic pathway; monitors heparin; factor deficiency screen.",
+      "why": {
+        "prompt": "Appropriate reason(s) for aPTT?",
+        "choices": [
+          {
+            "text": "Monitor unfractionated heparin",
+            "correct": true
+          },
+          {
+            "text": "Check kidney function",
+            "correct": false
+          },
+          {
+            "text": "Investigate bleeding tendency",
+            "correct": true
+          },
+          {
+            "text": "Confirm pregnancy",
+            "correct": false
+          }
+        ]
+      },
+      "notes": "Stability limited; separate accession."
+    },
+    {
+      "code": "DDIMER",
+      "dept": "COAG",
+      "specimen": [
+        "Blood"
+      ],
+      "containers": [
+        "BLU"
+      ],
+      "principle": "Fibrin degradation product immunoassay; VTE/DIC context.",
+      "why": {
+        "prompt": "Why order D\u2011dimer?",
+        "choices": [
+          {
+            "text": "Assist VTE/PE rule\u2011out in low risk",
+            "correct": true
+          },
+          {
+            "text": "Confirm sepsis",
+            "correct": false
+          },
+          {
+            "text": "Assess DIC/hypercoagulability patterns",
+            "correct": true
+          },
+          {
+            "text": "Check sodium",
+            "correct": false
+          }
+        ]
+      },
+      "notes": "Sensitive, non\u2011specific; handle like other blue tops."
+    },
+    {
+      "code": "UAN",
+      "dept": "UA",
+      "specimen": [
+        "Urine"
+      ],
+      "containers": [
+        "URNCUP"
+      ],
+      "principle": "Urinalysis (dipstick + micro) for chemical/formed elements.",
+      "why": {
+        "prompt": "Best reasons for UA?",
+        "choices": [
+          {
+            "text": "Screen for hematuria/proteinuria/infection",
+            "correct": true
+          },
+          {
+            "text": "Diagnose MI",
+            "correct": false
+          },
+          {
+            "text": "Assess stones or dehydration",
+            "correct": true
+          },
+          {
+            "text": "Measure clotting time",
+            "correct": false
+          }
+        ]
+      },
+      "notes": "Fresh preferred; refrigeration slows cell degradation."
+    },
+    {
+      "code": "UCX",
+      "dept": "MICRO",
+      "specimen": [
+        "Urine"
+      ],
+      "containers": [
+        "URNCUP"
+      ],
+      "principle": "Quantitative urine culture to identify uropathogens.",
+      "why": {
+        "prompt": "Why order urine culture?",
+        "choices": [
+          {
+            "text": "Workup suspected UTI",
+            "correct": true
+          },
+          {
+            "text": "Assess anemia",
+            "correct": false
+          },
+          {
+            "text": "Dysuria/frequency/fever workup",
+            "correct": true
+          },
+          {
+            "text": "Monitor warfarin",
+            "correct": false
+          }
+        ]
+      },
+      "notes": "Refrigerate if delay >2h to prevent overgrowth."
+    },
+    {
+      "code": "CSF CULTURE",
+      "dept": "MICRO",
+      "specimen": [
+        "CSF"
+      ],
+      "containers": [
+        "CSF"
+      ],
+      "principle": "Culture CSF; Gram included by protocol.",
+      "why": {
+        "prompt": "Why order CSF culture?",
+        "choices": [
+          {
+            "text": "Evaluate suspected meningitis",
+            "correct": true
+          },
+          {
+            "text": "Routine fitness screening",
+            "correct": false
+          },
+          {
+            "text": "CNS infection in immunocompromised",
+            "correct": true
+          },
+          {
+            "text": "Platelet count",
+            "correct": false
+          }
+        ]
+      },
+      "notes": "Plate tube 3 immediately; do not refrigerate CSF for bacteria."
+    },
+    {
+      "code": "CSF GRAM",
+      "dept": "MICRO",
+      "specimen": [
+        "CSF"
+      ],
+      "containers": [
+        "CSF"
+      ],
+      "principle": "Rapid microscopic detection of organisms.",
+      "why": {
+        "prompt": "Why CSF Gram only?",
+        "choices": [
+          {
+            "text": "Rapid preliminary detection",
+            "correct": true
+          },
+          {
+            "text": "Redundant if culture ordered (many labs include Gram)",
+            "correct": true
+          },
+          {
+            "text": "Measure electrolytes",
+            "correct": false
+          },
+          {
+            "text": "Guide immediate therapy",
+            "correct": true
+          }
+        ]
+      },
+      "notes": "Often paired with culture; follow local policy."
+    },
+    {
+      "code": "RESP PCR",
+      "dept": "VIRO",
+      "specimen": [
+        "NP Swab"
+      ],
+      "containers": [
+        "NPV"
+      ],
+      "principle": "Multiplex PCR for respiratory viruses.",
+      "why": {
+        "prompt": "Why a respiratory PCR panel?",
+        "choices": [
+          {
+            "text": "Identify viral etiology",
+            "correct": true
+          },
+          {
+            "text": "Hemoglobin type",
+            "correct": false
+          },
+          {
+            "text": "Guide isolation/antivirals",
+            "correct": true
+          },
+          {
+            "text": "Check coagulation time",
+            "correct": false
+          }
+        ]
+      },
+      "notes": "Transport medium; refrigerate if delayed; to Molecular/Virology."
+    },
+    {
+      "code": "BLOOD CULTURE",
+      "dept": "MICRO",
+      "specimen": [
+        "Blood"
+      ],
+      "containers": [
+        "BCB"
+      ],
+      "principle": "Aerobic/anaerobic bottle cultures for bacteremia/sepsis.",
+      "why": {
+        "prompt": "Why order blood cultures?",
+        "choices": [
+          {
+            "text": "Suspected bacteremia/sepsis",
+            "correct": true
+          },
+          {
+            "text": "Kidney function",
+            "correct": false
+          },
+          {
+            "text": "Fever of unknown origin pre\u2011antibiotics",
+            "correct": true
+          },
+          {
+            "text": "PT/INR measurement",
+            "correct": false
+          }
+        ]
+      },
+      "notes": "Do not refrigerate; keep separate; prompt transport."
+    }
+  ]
+}

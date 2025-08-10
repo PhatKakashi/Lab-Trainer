@@ -1,0 +1,81 @@
+{
+  "timeTargetsSec": {
+    "ROUTINE": 180,
+    "ASAP": 120,
+    "STAT": 60
+  },
+  "consolidate": {
+    "merge": [
+      "CHEM",
+      "HEME",
+      "SERO",
+      "UA"
+    ],
+    "keep": [
+      "COAG",
+      "MICRO",
+      "VIRO",
+      "BBK"
+    ]
+  },
+  "addOnWindowsHours": {
+    "CHEM": 8,
+    "HEME": 24,
+    "COAG": 4,
+    "UA": 0,
+    "MICRO": 0,
+    "VIRO": 0
+  },
+  "csf": {
+    "tubeConvention": "1\u2014Chem/Immuno, 2\u2014Heme, 3\u2014Micro, 4\u2014Special",
+    "plateTube": 3
+  },
+  "containers": {
+    "BLU": {
+      "rejectIf": [
+        "underfill",
+        "clot"
+      ],
+      "notes": "9:1 fill; keep with Coag"
+    },
+    "LAV": {
+      "rejectIf": [
+        "clot"
+      ],
+      "notes": "Invert to mix"
+    },
+    "SST": {
+      "rejectIf": [],
+      "notes": "Clot then spin"
+    },
+    "PST": {
+      "rejectIf": [],
+      "notes": "Spin promptly"
+    }
+  },
+  "rejectRules": [
+    {
+      "whenAnyFlag": [
+        "ID mismatch",
+        "Leaking"
+      ],
+      "action": "reject",
+      "message": "Critical ID/packaging issue."
+    },
+    {
+      "whenAll": [
+        "container=BLU",
+        "flag=Blue not full"
+      ],
+      "action": "reject",
+      "message": "Underfilled blue top."
+    },
+    {
+      "whenAll": [
+        "flag=Insufficient volume"
+      ],
+      "action": "context",
+      "message": "Consider prioritization or recollect."
+    }
+  ]
+}
